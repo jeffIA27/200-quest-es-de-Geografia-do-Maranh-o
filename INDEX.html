@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado CESPE/CEBRASPE — Geografia do Maranhão — 200 Questões</title>
+<style>
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-card: rgba(30, 41, 59, 0.85);
+  --accent-blue: #38bdf8;
+  --accent-purple: #818cf8;
+  --accent-green: #4ade80;
+  --accent-red: #f87171;
+  --accent-yellow: #fbbf24;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: rgba(99, 116, 139, 0.3);
+  --shadow-3d: 0 6px 0 rgba(0,0,0,0.4), 0 12px 24px rgba(0,0,0,0.4);
+  --shadow-3d-press: 0 2px 0 rgba(0,0,0,0.4), 0 6px 12px rgba(0,0,0,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);background-image:radial-gradient(ellipse at 20% 0%,rgba(56,189,248,0.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(129,140,248,0.06) 0%,transparent 50%);background-attachment:fixed;color:var(--text-primary);padding:20px;line-height:1.6;min-height:100vh}
+.header{text-align:center;padding:40px 30px;background:linear-gradient(135deg,rgba(30,58,95,0.9),rgba(26,26,46,0.9));border-radius:20px;margin-bottom:24px;border:1px solid rgba(56,189,248,0.2);box-shadow:0 12px 40px rgba(0,0,0,0.5),inset 0 1px 0 rgba(56,189,248,0.1);position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent 0%,rgba(56,189,248,0.05) 30%,transparent 60%);animation:rotate 20s linear infinite}
+.header>*{position:relative;z-index:1}
+.header h1{color:var(--accent-blue);font-size:1.8em;margin-bottom:10px;text-shadow:0 0 30px rgba(56,189,248,0.3);font-weight:800}
+.header p{color:var(--text-secondary);font-size:1.05em;margin:4px 0}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.progress-bar{width:100%;height:10px;background:rgba(30,41,59,0.8);border-radius:6px;margin:20px 0;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,0.5);border:1px solid var(--border-color)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple));border-radius:6px;transition:width 0.4s cubic-bezier(0.4,0,0.2,1);box-shadow:0 0 15px rgba(56,189,248,0.5)}
+.stats{display:flex;justify-content:center;gap:14px;margin:20px 0;flex-wrap:wrap}
+.stat-box{background:var(--bg-card);backdrop-filter:blur(10px);padding:14px 24px;border-radius:14px;text-align:center;min-width:95px;border:1px solid var(--border-color);box-shadow:0 4px 16px rgba(0,0,0,0.3);transition:transform 0.3s,box-shadow 0.3s}
+.stat-box:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+.stat-box .num{font-size:1.9em;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,0.5)}
+.stat-box .label{font-size:0.72em;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.6px;margin-top:2px}
+.stat-certas .num{color:var(--accent-green);text-shadow:0 0 15px rgba(74,222,128,0.3)}
+.stat-erradas .num{color:var(--accent-red);text-shadow:0 0 15px rgba(248,113,113,0.3)}
+.stat-branco .num{color:var(--accent-yellow);text-shadow:0 0 15px rgba(251,191,36,0.3)}
+.stat-restante .num{color:var(--accent-blue);text-shadow:0 0 15px rgba(56,189,248,0.3)}
+.stat-pontos .num{color:var(--accent-purple);text-shadow:0 0 15px rgba(129,140,248,0.3)}
+.topic-section{margin:30px 0 20px;padding:20px;background:linear-gradient(135deg,rgba(30,58,95,0.6),rgba(26,26,46,0.4));border-radius:16px;border:1px solid rgba(56,189,248,0.15)}
+.topic-title{color:var(--accent-blue);font-size:1.4em;font-weight:800;margin-bottom:4px;text-shadow:0 2px 10px rgba(0,0,0,0.5)}
+.topic-count{color:var(--text-secondary);font-size:0.9em;margin-bottom:16px}
+.question-card{background:var(--bg-card);backdrop-filter:blur(12px);border:1px solid var(--border-color);border-radius:18px;padding:28px;margin-bottom:20px;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:0 8px 32px rgba(0,0,0,0.5),0 2px 8px rgba(0,0,0,0.3);position:relative;overflow:hidden}
+.question-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--accent-blue),var(--accent-purple));opacity:0;transition:opacity 0.3s}
+.question-card:hover:not(.answered){transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.6),0 8px 20px rgba(56,189,248,0.15);border-color:rgba(56,189,248,0.3)}
+.question-card:hover:not(.answered)::before{opacity:1}
+.question-card.answered{border-color:rgba(71,85,105,0.5);opacity:0.92}
+.question-card.answered.correct-answer{box-shadow:0 0 20px rgba(74,222,128,0.4),0 0 40px rgba(74,222,128,0.15)}
+.question-card.answered.wrong-answer{box-shadow:0 0 20px rgba(248,113,113,0.4),0 0 40px rgba(248,113,113,0.15)}
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.q-num{background:linear-gradient(135deg,rgba(51,65,85,0.9),rgba(71,85,105,0.9));color:var(--accent-blue);padding:6px 18px;border-radius:8px;font-weight:800;font-size:1.05em;box-shadow:0 2px 8px rgba(0,0,0,0.3);border:1px solid rgba(56,189,248,0.2)}
+.q-status{font-size:0.9em;padding:5px 14px;border-radius:8px;font-weight:700}
+.q-status.pending{background:rgba(51,65,85,0.6);color:var(--text-secondary)}
+.q-status.correct{background:rgba(22,101,52,0.8);color:var(--accent-green);box-shadow:0 0 10px rgba(74,222,128,0.3)}
+.q-status.wrong{background:rgba(153,27,27,0.8);color:var(--accent-red);box-shadow:0 0 10px rgba(248,113,113,0.3)}
+.q-text{font-size:1.25em;line-height:1.65;margin-bottom:24px;color:var(--text-primary);text-align:justify}
+.q-buttons{display:flex;gap:14px}
+.btn-answer{flex:1;padding:18px;border:2px solid rgba(71,85,105,0.6);border-radius:14px;background:linear-gradient(180deg,rgba(51,65,85,0.6),rgba(30,41,59,0.8));color:var(--text-primary);font-size:1.15em;font-weight:700;cursor:pointer;transition:all 0.2s cubic-bezier(0.4,0,0.2,1);box-shadow:var(--shadow-3d);position:relative;top:0;text-shadow:0 1px 2px rgba(0,0,0,0.3)}
+.btn-answer:hover:not(.disabled){transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,0.4),0 16px 30px rgba(0,0,0,0.4);border-color:var(--accent-blue);background:linear-gradient(180deg,rgba(30,58,95,0.9),rgba(30,41,59,0.9))}
+.btn-answer:active:not(.disabled){transform:translateY(4px);box-shadow:var(--shadow-3d-press)}
+.btn-answer.selected-correct{background:linear-gradient(180deg,rgba(22,101,52,0.9),rgba(5,46,22,0.9));border-color:var(--accent-green);color:var(--accent-green);box-shadow:0 0 25px rgba(74,222,128,0.4),var(--shadow-3d-press);transform:translateY(2px)}
+.btn-answer.selected-wrong{background:linear-gradient(180deg,rgba(153,27,27,0.9),rgba(69,10,10,0.9));border-color:var(--accent-red);color:var(--accent-red);box-shadow:0 0 25px rgba(248,113,113,0.4),var(--shadow-3d-press);transform:translateY(2px)}
+.btn-answer.disabled{opacity:0.35;cursor:not-allowed;box-shadow:none;transform:translateY(0)}
+.explanation{margin-top:20px;padding:20px;border-radius:14px;display:none;border:1px solid;position:relative}
+.explanation.show{display:block;animation:slideUp 0.4s cubic-bezier(0.4,0,0.2,1)}
+.explanation.correct{background:linear-gradient(135deg,rgba(5,46,22,0.8),rgba(22,101,52,0.4));border-color:rgba(22,101,52,0.6)}
+.explanation.wrong{background:linear-gradient(135deg,rgba(69,10,10,0.8),rgba(153,27,27,0.4));border-color:rgba(153,27,27,0.6)}
+.exp-gabarito{font-weight:800;margin-bottom:10px;font-size:1.2em;display:flex;align-items:center;gap:6px}
+.exp-gabarito.c{color:var(--accent-green)}
+.exp-gabarito.e{color:var(--accent-red)}
+.exp-text{color:#cbd5e1;line-height:1.6;font-size:1.1em;margin-bottom:8px}
+.nav-buttons{display:flex;justify-content:center;gap:14px;margin:28px 0;flex-wrap:wrap}
+.btn-nav{padding:14px 28px;border:1px solid rgba(71,85,105,0.6);border-radius:12px;background:linear-gradient(180deg,rgba(51,65,85,0.6),rgba(30,41,59,0.8));color:var(--text-primary);cursor:pointer;font-size:1em;font-weight:600;transition:all 0.25s;box-shadow:0 4px 0 rgba(0,0,0,0.3),0 8px 16px rgba(0,0,0,0.3);position:relative;top:0}
+.btn-nav:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,0.3),0 12px 24px rgba(0,0,0,0.4);border-color:var(--accent-blue)}
+.btn-nav:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,0.3),0 4px 8px rgba(0,0,0,0.2)}
+.results{display:none;text-align:center;padding:48px;background:linear-gradient(135deg,rgba(30,41,59,0.9),rgba(26,26,46,0.9));border-radius:20px;border:1px solid rgba(56,189,248,0.2);box-shadow:0 16px 50px rgba(0,0,0,0.5)}
+.results.show{display:block;animation:zoomIn 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.results h2{color:var(--accent-blue);font-size:2em;margin-bottom:24px;font-weight:800}
+.results-score{font-size:3.5em;font-weight:900;margin:24px 0;text-shadow:0 4px 20px rgba(0,0,0,0.5);background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.results-msg{font-size:1.25em;color:var(--text-secondary);margin-bottom:28px}
+.results-table{width:100%;max-width:500px;margin:0 auto 28px;border-collapse:collapse;border-radius:12px;overflow:hidden}
+.results-table th,.results-table td{padding:14px 16px;border:1px solid var(--border-color);font-size:1.05em}
+.results-table th{background:rgba(15,23,42,0.8);color:var(--accent-blue);font-weight:700}
+.results-table td{text-align:center;background:rgba(30,41,59,0.4)}
+@keyframes slideUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+@media(max-width:768px){.stats{gap:8px}.stat-box{min-width:68px;padding:10px 12px}.stat-box .num{font-size:1.4em}.header h1{font-size:1.35em}.header p{font-size:0.9em}.q-text{font-size:1.1em}.btn-answer{font-size:1.05em;padding:14px}.question-card{padding:20px}.results-score{font-size:2.5em}.topic-title{font-size:1.15em}}
+@media(max-width:480px){.stats{gap:6px}.stat-box{min-width:58px;padding:8px 8px}.stat-box .num{font-size:1.1em}.stat-box .label{font-size:0.6em}.header h1{font-size:1.1em}.q-text{font-size:1.02em}.btn-answer{font-size:0.95em;padding:12px}.btn-nav{padding:10px 18px;font-size:0.9em}}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🎯 SIMULADO CESPE/CEBRASPE — Geografia do Maranhão</h1>
+<p>200 Questões | 14 Tópicos | Modelo: Certo (C) / Errado (E)</p>
+<p>Fonte: Material de estudo com gabarito comentado | 1 erro anula 1 acerto</p>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="stats">
+<div class="stat-box stat-certas"><div class="num" id="statCertas">0</div><div class="label">Certos</div></div>
+<div class="stat-box stat-erradas"><div class="num" id="statErradas">0</div><div class="label">Errados</div></div>
+<div class="stat-box stat-branco"><div class="num" id="statBranco">0</div><div class="label">Em Branco</div></div>
+<div class="stat-box stat-restante"><div class="num" id="statRestante">200</div><div class="label">Restantes</div></div>
+<div class="stat-box stat-pontos"><div class="num" id="statPontos">0</div><div class="label">Pontos</div></div>
+</div>
+<div id="quizContainer"></div>
+<div class="nav-buttons">
+<button class="btn-nav" onclick="scrollToTop()">⬆ Topo</button>
+<button class="btn-nav" onclick="showResults()">📊 Ver Resultado Final</button>
+<button class="btn-nav" onclick="resetQuiz()">🔄 Reiniciar</button>
+</div>
+<div class="results" id="results">
+<h2>📊 RESULTADO DO SIMULADO</h2>
+<div class="results-score" id="finalScore">0</div>
+<p class="results-msg" id="finalMsg"></p>
+<table class="results-table" id="resultsTable"></table>
+<button class="btn-nav" onclick="resetQuiz()">🔄 Refazer Simulado</button>
+</div>
+<script>
+const topics=[
+{title:"1. Localização, Limites e APA",questions:[
+{n:1,cmd:"",text:"O Maranhão ocupa a porção mais ocidental da região Nordeste do Brasil, sendo frequentemente descrito como um \"estado de transição\" entre a Amazônia e o sertão nordestino.",ans:"C",exp:"Correto — essa é a caracterização central da posição geográfica do Maranhão dentro do Nordeste.",src:"Geografia do Maranhão — Posição Geográfica"},
+{n:2,cmd:"",text:"O Maranhão, por integrar oficialmente a região Nordeste, apresenta características climáticas e vegetacionais uniformes em todo o seu território, semelhantes às do restante do Nordeste.",ans:"E",exp:"O Maranhão é marcado por forte transição interna (domínios amazônico a oeste, nordestino a leste), e não por uniformidade climática/vegetacional.",src:"Geografia do Maranhão — Clima e Vegetação"},
+{n:3,cmd:"",text:"A área territorial do Maranhão é de aproximadamente 329.651 km², o que o torna o segundo maior estado da região Nordeste em superfície, atrás apenas da Bahia.",ans:"C",exp:"Correto — dado oficial do IBGE (329.651,463 km²), com o Maranhão como 2º maior estado nordestino em área.",src:"IBGE — Dados territoriais"},
+{n:4,cmd:"",text:"O Maranhão é dividido em 217 municípios, tendo São Luís como capital.",ans:"C",exp:"Correto — números oficiais do IBGE.",src:"IBGE — Divisão municipal"},
+{n:5,cmd:"",text:"O Maranhão faz fronteira com o Piauí através do rio Gurupi, e com o Pará através do rio Parnaíba.",ans:"E",exp:"A associação está invertida: o rio Parnaíba faz fronteira com o Piauí (Leste); o rio Gurupi faz fronteira com o Pará (Noroeste).",src:"Geografia do Maranhão — Fronteiras"},
+{n:6,cmd:"",text:"O rio Parnaíba constitui a fronteira natural entre o Maranhão e o Piauí.",ans:"C",exp:"Correto — o Parnaíba é o rio de fronteira Leste, entre MA e PI.",src:"Geografia do Maranhão — Rios limítrofes"},
+{n:7,cmd:"",text:"A fronteira Sul e Sudoeste do Maranhão com o Tocantins é marcada, entre outros cursos d'água, pelo sistema Tocantins-Araguaia.",ans:"C",exp:"Correto — essa é a fronteira sul/sudoeste do estado.",src:"Geografia do Maranhão — Fronteiras"},
+{n:8,cmd:"",text:"O litoral maranhense tem aproximadamente 640 km de extensão, sendo o mais extenso do Brasil, à frente inclusive da Bahia.",ans:"E",exp:"O litoral maranhense (≈640 km) é o segundo mais extenso do país, atrás do litoral da Bahia, e não o primeiro.",src:"Geografia do Maranhão — Litoral"},
+{n:9,cmd:"",text:"O Maranhão possui a maior área contínua de manguezais do Brasil, concentrada sobretudo no litoral ocidental do estado.",ans:"C",exp:"Correto — característica destacada do litoral maranhense, sobretudo na região das Reentrâncias Maranhenses.",src:"Geografia do Maranhão — Manguezais"},
+{n:10,cmd:"",text:"As Áreas de Proteção Ambiental (APA) são unidades de conservação de proteção integral, que não admitem qualquer atividade humana em seu interior.",ans:"E",exp:"As APAs são unidades de USO SUSTENTÁVEL, que admitem atividades humanas compatíveis com a conservação — não são de proteção integral.",src:"Legislação Ambiental — SNUC"},
+{n:11,cmd:"",text:"A APA das Reentrâncias Maranhenses, no litoral ocidental do estado, é reconhecida como sítio Ramsar, designação internacional para áreas úmidas de importância mundial.",ans:"C",exp:"Correto — a APA das Reentrâncias Maranhenses é um dos sítios Ramsar brasileiros, dado o extenso complexo de manguezal que abriga.",src:"Convenção de Ramsar — Sítios brasileiros"},
+{n:12,cmd:"",text:"A APA de Upaon-Açu/Miritiba/Alto Preguiças localiza-se no litoral ocidental do estado, próxima à fronteira com o Pará.",ans:"E",exp:"Essa APA localiza-se no litoral ORIENTAL do estado, no entorno da região dos Lençóis Maranhenses — não no litoral ocidental.",src:"Geografia do Maranhão — APAs"},
+{n:13,cmd:"",text:"A APA do Itapiracó está localizada na região de São Luís e da Baixada Maranhense.",ans:"C",exp:"Correto — essa é a localização da APA do Itapiracó.",src:"Geografia do Maranhão — APAs"},
+{n:14,cmd:"",text:"A Convenção de Ramsar é um tratado internacional voltado especificamente à proteção de parques nacionais de proteção integral.",ans:"E",exp:"A Convenção de Ramsar (1971) trata da conservação de ÁREAS ÚMIDAS de importância internacional, não especificamente de parques nacionais.",src:"Convenção de Ramsar (1971)"},
+{n:15,cmd:"",text:"O Maranhão está localizado entre aproximadamente 01° e 10° de latitude Sul, o que situa a maior parte de seu território na faixa intertropical.",ans:"C",exp:"Correto — a localização latitudinal do estado (≈01° a 10°S) o situa inteiramente na faixa intertropical.",src:"Geografia do Maranhão — Latitude"},
+{n:16,cmd:"",text:"A posição de transição do Maranhão entre a Amazônia e o Nordeste manifesta-se apenas na vegetação, não tendo relação com o clima ou com aspectos culturais do estado.",ans:"E",exp:"A transição maranhense manifesta-se em múltiplas dimensões — clima, vegetação e também aspectos culturais —, e não apenas na vegetação.",src:"Geografia do Maranhão — Transição"}
+]},
+{title:"2. Parques Nacionais",questions:[
+{n:17,cmd:"",text:"O Maranhão possui três parques nacionais, todos administrados pelo ICMBio, categorizados como unidades de proteção integral.",ans:"C",exp:"Correto — Lençóis Maranhenses, Chapada das Mesas e Nascentes do Rio Parnaíba, todos sob gestão do ICMBio.",src:"ICMBio — Parques Nacionais do MA"},
+{n:18,cmd:"",text:"O Parque Nacional dos Lençóis Maranhenses foi criado em 1981 e abrange os municípios de Barreirinhas, Santo Amaro do Maranhão e Primeira Cruz.",ans:"C",exp:"Correto — ano de criação e municípios abrangidos corretos.",src:"Parque Nacional dos Lençóis Maranhenses"},
+{n:19,cmd:"",text:"As lagoas interdunares dos Lençóis Maranhenses são permanentes ao longo de todo o ano, não sofrendo variação sazonal.",ans:"E",exp:"As lagoas se formam na estação chuvosa e secam gradualmente ao longo do ano — não são permanentes.",src:"Parque Nacional dos Lençóis Maranhenses"},
+{n:20,cmd:"",text:"O Parque Nacional da Chapada das Mesas, criado em 2005, está inserido no bioma Amazônia.",ans:"E",exp:"A Chapada das Mesas está inserida no bioma CERRADO, não na Amazônia.",src:"Parque Nacional da Chapada das Mesas"},
+{n:21,cmd:"",text:"O Parque Nacional da Chapada das Mesas abrange os municípios de Carolina, Riachão e Estreito, no sul do Maranhão.",ans:"C",exp:"Correto — localização e municípios corretos.",src:"Parque Nacional da Chapada das Mesas"},
+{n:22,cmd:"",text:"O Parque Nacional das Nascentes do Rio Parnaíba situa-se inteiramente em território maranhense, sem extensão para outros estados.",ans:"E",exp:"O parque situa-se na divisa entre Maranhão, Piauí, Tocantins e Bahia — não é exclusivo do território maranhense, embora o MA detenha a maior fatia territorial.",src:"Parque Nacional das Nascentes do Rio Parnaíba"},
+{n:23,cmd:"",text:"O Parque Nacional das Nascentes do Rio Parnaíba protege, na região da Chapada das Mangabeiras, as nascentes de rios que alimentam também as bacias do Tocantins e do São Francisco.",ans:"C",exp:"Correto — a Chapada das Mangabeiras é divisora de águas de rios que alimentam mais de uma bacia hidrográfica relevante.",src:"Parque Nacional das Nascentes do Rio Parnaíba"},
+{n:24,cmd:"",text:"Uma Reserva Extrativista (RESEX) e um Parque Nacional são categorias equivalentes de unidade de conservação, ambas permitindo a exploração extrativista pela população local.",ans:"E",exp:"São categorias distintas: o Parque Nacional é de Proteção Integral (sem exploração extrativista); a RESEX é de Uso Sustentável (permite exploração extrativista pela população local).",src:"SNUC — Sistema Nacional de Unidades de Conservação"},
+{n:25,cmd:"",text:"O Parque Nacional dos Lençóis Maranhenses é o mais antigo dos três parques nacionais do estado.",ans:"C",exp:"Correto — 1981, anterior à Chapada das Mesas (2005) e às Nascentes do Rio Parnaíba (2002).",src:"Parques Nacionais do Maranhão"},
+{n:26,cmd:"",text:"O Parque Nacional das Nascentes do Rio Parnaíba, no Maranhão, localiza-se no município de Alto Parnaíba.",ans:"C",exp:"Correto — é no município de Alto Parnaíba que se concentra a maior fatia da área do parque em território maranhense.",src:"Parque Nacional das Nascentes do Rio Parnaíba"}
+]},
+{title:"3. Climas do Maranhão",questions:[
+{n:27,cmd:"",text:"O clima predominante no Maranhão é o tropical, com temperaturas médias anuais entre 24°C e 27°C.",ans:"C",exp:"Correto — faixa de temperatura média característica do clima tropical predominante no estado.",src:"Clima do Maranhão"},
+{n:28,cmd:"",text:"A pluviosidade média anual do Maranhão varia, de forma geral, entre 1.500 e 2.500 mm.",ans:"C",exp:"Correto — faixa de pluviosidade média anual característica do estado.",src:"Clima do Maranhão"},
+{n:29,cmd:"",text:"No extremo oeste do Maranhão, predomina um clima equatorial/tropical superúmido, sob influência da Zona de Convergência Intertropical (ZCIT) e da Massa Equatorial Continental.",ans:"C",exp:"Correto — condição climática do extremo oeste, em transição com o domínio amazônico.",src:"Clima do Maranhão — Extremo Oeste"},
+{n:30,cmd:"",text:"O período seco no extremo oeste do Maranhão é, em geral, mais longo do que no restante do estado, dado o afastamento do litoral.",ans:"E",exp:"Ao contrário: o extremo oeste tem período seco CURTO (2 a 3 meses), justamente por seu clima superúmido — é o mais chuvoso do estado, não o mais seco.",src:"Clima do Maranhão — Extremo Oeste"},
+{n:31,cmd:"",text:"No centro e no litoral do Maranhão, a estação chuvosa concentra-se, em geral, entre os meses de janeiro e junho.",ans:"C",exp:"Correto — regime pluviométrico típico dessa porção do estado.",src:"Clima do Maranhão — Regime de chuvas"},
+{n:32,cmd:"",text:"O extremo leste do Maranhão, na transição para o sertão nordestino, apresenta tendência à semiaridez, com índices pluviométricos mais baixos que os do restante do estado.",ans:"C",exp:"Correto — é o extremo leste, na aproximação com o Piauí/sertão, que apresenta essa tendência, e não o oeste.",src:"Clima do Maranhão — Extremo Leste"},
+{n:33,cmd:"",text:"As dunas do litoral maranhense resultam da ação de um clima semiárido presente em grande parte do oeste do estado.",ans:"E",exp:"Item já cobrado em prova real (CESPE/PM-MA) e considerado ERRADO: as dunas resultam da ação eólica sobre sedimentos costeiros, e o oeste do estado tem clima úmido/equatorial, não semiárido.",src:"Prova CESPE/PM-MA — Clima e Dunas"},
+{n:34,cmd:"",text:"A tendência à semiaridez no território maranhense está associada, sobretudo, ao extremo leste do estado, e não ao extremo oeste.",ans:"C",exp:"Correto — inversão corrigida em relação ao erro clássico de atribuir semiaridez ao oeste.",src:"Clima do Maranhão — Semiaridez"},
+{n:35,cmd:"",text:"O regime de chuvas do centro e do litoral maranhense influencia diretamente o ciclo de formação e secagem das lagoas interdunares do Parque Nacional dos Lençóis Maranhenses.",ans:"C",exp:"Correto — as lagoas se formam na estação chuvosa e secam ao longo do período de estiagem, acompanhando o regime climático regional.",src:"Lençóis Maranhenses — Clima"},
+{n:36,cmd:"",text:"O clima do Maranhão pode ser descrito, para fins de prova, como uniformemente semiárido em todo o território estadual.",ans:"E",exp:"O Maranhão apresenta forte variação climática interna (do equatorial superúmido no oeste à tendência semiárida no extremo leste); não é uniformemente semiárido.",src:"Clima do Maranhão — Variação"},
+{n:37,cmd:"",text:"A Massa Equatorial Continental (mEc) exerce influência relevante sobre o clima do extremo oeste maranhense.",ans:"C",exp:"Correto — a mEc é uma das massas de ar associadas ao clima superúmido do extremo oeste do estado.",src:"Clima do Maranhão — Massas de ar"},
+{n:38,cmd:"",text:"O clima tropical do centro e litoral do Maranhão caracteriza-se por chuvas bem distribuídas ao longo de todo o ano, sem uma estação seca definida.",ans:"E",exp:"Ao contrário: há uma estação chuvosa concentrada (jan-jun) seguida de estiagem no restante do ano — não há distribuição uniforme das chuvas ao longo do ano.",src:"Clima do Maranhão — Regime de chuvas"},
+{n:39,cmd:"",text:"Do ponto de vista climático, o Maranhão pode ser corretamente descrito como um estado de transição entre domínios climáticos distintos.",ans:"C",exp:"Correto — essa é a característica climática central do estado, refletindo sua posição geográfica de transição.",src:"Clima do Maranhão — Transição"},
+{n:40,cmd:"",text:"A proximidade com o Piauí explica, em parte, a tendência à semiaridez observada no extremo leste do Maranhão.",ans:"C",exp:"Correto — a transição para o clima do sertão nordestino, mais seco, ocorre justamente na aproximação com o Piauí, a leste.",src:"Clima do Maranhão — Influência do Piauí"}
+]},
+{title:"4. Geomorfologia",questions:[
+{n:41,cmd:"",text:"O relevo maranhense é predominantemente baixo: cerca de 75% do território está abaixo de 200 metros de altitude.",ans:"C",exp:"Correto — dado central sobre o relevo do estado.",src:"Geomorfologia do Maranhão"},
+{n:42,cmd:"",text:"Cerca de 50% do território maranhense ultrapassa 300 metros de altitude.",ans:"E",exp:"Apenas cerca de 10% do território ultrapassa 300 m — não 50%.",src:"Geomorfologia do Maranhão"},
+{n:43,cmd:"",text:"O relevo do Maranhão organiza-se essencialmente em duas grandes unidades: a Planície/Baixada Litorânea, ao norte, e o Planalto, no centro-sul.",ans:"C",exp:"Correto — divisão geomorfológica central do estado.",src:"Geomorfologia do Maranhão"},
+{n:44,cmd:"",text:"O relevo do estado é caracterizado por baixas superfícies de aplainamento em meio a extensas planícies fluviomarinhas, baixos platôs e chapadas.",ans:"C",exp:"Item já cobrado em prova real (CESPE/PM-MA) como CORRETO — descrição precisa do quadro geomorfológico maranhense.",src:"Prova CESPE/PM-MA — Geomorfologia"},
+{n:45,cmd:"",text:"O Golfão Maranhense localiza-se no interior do Planalto Meridional, na porção sul do estado.",ans:"E",exp:"O Golfão Maranhense localiza-se no NORTE do estado, na região da Baixada Litorânea, onde se situa a ilha de São Luís — não no Planalto Meridional (sul).",src:"Geomorfologia do Maranhão — Golfão Maranhense"},
+{n:46,cmd:"",text:"A Baixada Maranhense é uma área de relevo plano a suavemente ondulado, sujeita a inundações sazonais, que forma extensos lagos interligados nos baixos cursos de rios como o Mearim e o Pindaré.",ans:"C",exp:"Correto — características centrais da Baixada Maranhense.",src:"Baixada Maranhense"},
+{n:47,cmd:"",text:"O Planalto maranhense apresenta altitudes entre 200 e 800 metros, subdividido em diversas unidades, como o Planalto Ocidental, o Pediplano Central, o Planalto Oriental e o Planalto Meridional.",ans:"C",exp:"Correto — subdivisões do Planalto no centro-sul do estado.",src:"Geomorfologia do Maranhão — Planaltos"},
+{n:48,cmd:"",text:"A Serra da Mangabeira, localizada no Planalto Meridional, constitui o ponto mais alto do estado, com cerca de 800 metros.",ans:"C",exp:"Correto — ponto culminante do relevo maranhense.",src:"Geomorfologia do Maranhão — Ponto culminante"},
+{n:49,cmd:"",text:"O Maranhão assenta-se predominantemente sobre bacias sedimentares, e não sobre rochas ígneas ou metamórficas.",ans:"C",exp:"Correto — corrige o erro clássico já cobrado em prova real, que atribuía ao estado formação predominantemente ígnea/metamórfica.",src:"Geomorfologia do Maranhão — Geologia"},
+{n:50,cmd:"",text:"A formação geomorfológica do Maranhão é composta, predominantemente, por rochas de origem ígnea e metamórfica.",ans:"E",exp:"Item já cobrado em prova real (CESPE/PM-MA) como ERRADO: a formação predominante é sedimentar, não ígnea/metamórfica.",src:"Prova CESPE/PM-MA — Geologia do MA"},
+{n:51,cmd:"",text:"As chapadas do centro-sul maranhense são esculpidas, sobretudo, por processos erosivos sobre rochas areníticas.",ans:"C",exp:"Correto — associadas à Chapada das Mesas e à Chapada das Mangabeiras, de origem sedimentar arenítica.",src:"Geomorfologia do Maranhão — Chapadas"},
+{n:52,cmd:"",text:"A vasta extensão de chapadas maranhenses relaciona-se, entre outras, à bacia hidrográfica do rio Jaguaribe.",ans:"E",exp:"Item já cobrado em prova real como ERRADO: o rio Jaguaribe fica no Ceará, sem relação com as chapadas maranhenses, que se associam sobretudo à bacia do Parnaíba.",src:"Prova CESPE/PM-MA — Chapadas e rios"},
+{n:53,cmd:"",text:"As planícies maranhenses, tanto a litorânea quanto a Baixada, resultam essencialmente de processos de deposição sedimentar.",ans:"C",exp:"Correto — processo geomorfológico característico das planícies do estado.",src:"Geomorfologia do Maranhão — Planícies"},
+{n:54,cmd:"",text:"O relevo do Maranhão é majoritariamente montanhoso, com predominância de serras acima de 1.000 metros de altitude.",ans:"E",exp:"O relevo maranhense é predominantemente baixo (≈75% abaixo de 200 m); não há predominância de relevo montanhoso ou de serras acima de 1.000 m.",src:"Geomorfologia do Maranhão"},
+{n:55,cmd:"",text:"O Planalto Ocidental do Maranhão inclui as serras do Gurupi, Tiracambu e Desordem.",ans:"C",exp:"Correto — unidades de relevo que compõem o Planalto Ocidental maranhense.",src:"Geomorfologia do Maranhão — Planalto Ocidental"},
+{n:56,cmd:"",text:"A Depressão do Balsas está localizada na porção norte do território maranhense, próxima ao litoral.",ans:"E",exp:"A Depressão do Balsas está localizada no centro-sul do estado, integrando o Planalto — não na porção norte/litorânea.",src:"Geomorfologia do Maranhão — Depressão do Balsas"}
+]},
+{title:"5. Hidrografia",questions:[
+{n:57,cmd:"",text:"O rio Parnaíba constitui um rio limítrofe do Maranhão, fazendo fronteira com o estado do Piauí.",ans:"C",exp:"Correto — o Parnaíba é o principal rio de fronteira Leste do estado.",src:"Hidrografia do Maranhão"},
+{n:58,cmd:"",text:"O rio Gurupi constitui um rio limítrofe do Maranhão, fazendo fronteira com o estado do Pará.",ans:"C",exp:"Correto — fronteira Noroeste do estado.",src:"Hidrografia do Maranhão"},
+{n:59,cmd:"",text:"O sistema Tocantins-Araguaia faz a fronteira Sul/Sudoeste do Maranhão com o estado do Tocantins.",ans:"C",exp:"Correto — fronteira sul/sudoeste do estado.",src:"Hidrografia do Maranhão"},
+{n:60,cmd:"",text:"O rio Mearim é considerado um rio limítrofe do Maranhão, fazendo fronteira com o Piauí.",ans:"E",exp:"O Mearim é um rio GENUINAMENTE MARANHENSE (nasce e deságua dentro do estado), e não um rio limítrofe.",src:"Hidrografia do Maranhão — Rios genuínos"},
+{n:61,cmd:"",text:"O rio Mearim é o mais importante rio genuinamente maranhense, desaguando na Baía de São Marcos.",ans:"C",exp:"Correto — principal rio genuinamente estadual, com foz na Baía de São Marcos (Golfão Maranhense).",src:"Hidrografia do Maranhão — Rio Mearim"},
+{n:62,cmd:"",text:"O fenômeno da pororoca, observado no baixo curso de um dos principais rios maranhenses, dificulta a navegação nessa área.",ans:"C",exp:"Correto — a pororoca ocorre no baixo curso do rio Mearim.",src:"Hidrografia do Maranhão — Pororoca"},
+{n:63,cmd:"",text:"O fenômeno da pororoca, no Maranhão, é observado no rio Itapecuru, e não no rio Mearim.",ans:"E",exp:"A pororoca é observada no baixo curso do rio MEARIM, não do Itapecuru.",src:"Hidrografia do Maranhão — Pororoca"},
+{n:64,cmd:"",text:"O rio Itapecuru é a principal fonte de abastecimento de água para São Luís e para outras dezenas de cidades maranhenses.",ans:"C",exp:"Correto — papel central do Itapecuru no abastecimento urbano do estado.",src:"Hidrografia do Maranhão — Rio Itapecuru"},
+{n:65,cmd:"",text:"O rio Itapecuru nasce protegido pelo Parque Nacional dos Lençóis Maranhenses.",ans:"E",exp:"O Itapecuru nasce protegido pelo Parque Estadual do Mirador, e não pelo Parque Nacional dos Lençóis Maranhenses.",src:"Hidrografia do Maranhão — Nascente do Itapecuru"},
+{n:66,cmd:"",text:"São rios genuinamente maranhenses, entre outros: Pindaré, Grajaú, Munim, Turiaçu, Maracaçume, Preguiças e Corda.",ans:"C",exp:"Correto — lista de rios genuinamente maranhenses, além do Mearim e do Itapecuru.",src:"Hidrografia do Maranhão — Rios genuínos"},
+{n:67,cmd:"",text:"Os rios genuinamente maranhenses, em seus baixos cursos, contribuem para a formação de lagos interligados na Baixada Maranhense, sujeitos a inundações sazonais.",ans:"C",exp:"Correto — relação entre a hidrografia estadual e a geomorfologia da Baixada Maranhense.",src:"Hidrografia do Maranhão — Baixada"},
+{n:68,cmd:"",text:"A totalidade dos rios do Maranhão é limítrofe, não havendo rios genuinamente estaduais de relevância.",ans:"E",exp:"O estado possui tanto rios limítrofes (Parnaíba, Gurupi, Tocantins-Araguaia) quanto rios genuinamente maranhenses de grande relevância (Mearim, Itapecuru, entre outros).",src:"Hidrografia do Maranhão"},
+{n:69,cmd:"",text:"O delta do rio Parnaíba, em sua foz, é uma área de conservação compartilhada entre o Maranhão e o Piauí.",ans:"C",exp:"Correto — o Delta do Parnaíba situa-se na divisa entre os dois estados.",src:"Hidrografia do Maranhão — Delta do Parnaíba"},
+{n:70,cmd:"",text:"O rio Gurupi deságua diretamente na Baía de São Marcos, no Golfão Maranhense.",ans:"E",exp:"Quem deságua na Baía de São Marcos é o rio Mearim; o Gurupi é o rio de fronteira com o Pará, a noroeste do estado.",src:"Hidrografia do Maranhão"},
+{n:71,cmd:"",text:"A hidrografia maranhense tem relevância direta para atividades econômicas do estado, como a pesca e o abastecimento urbano.",ans:"C",exp:"Correto — papel econômico da rede hidrográfica estadual.",src:"Hidrografia do Maranhão — Economia"},
+{n:72,cmd:"",text:"O rio Munim é um exemplo de rio limítrofe do Maranhão com o estado do Piauí.",ans:"E",exp:"O Munim é um rio genuinamente maranhense, e não um rio limítrofe com o Piauí (essa função cabe ao rio Parnaíba).",src:"Hidrografia do Maranhão — Rio Munim"},
+{n:73,cmd:"",text:"A pororoca é um fenômeno de onda de maré que sobe o curso de um rio, associado, no Maranhão, à foz do rio Mearim.",ans:"C",exp:"Correto — definição do fenômeno e sua associação correta com o rio Mearim.",src:"Hidrografia do Maranhão — Pororoca"},
+{n:74,cmd:"",text:"O Parque Estadual do Mirador está relacionado à proteção das nascentes do rio Mearim.",ans:"E",exp:"O Parque Estadual do Mirador está relacionado à proteção das nascentes do rio Itapecuru, não do Mearim.",src:"Hidrografia do Maranhão — Parque Estadual do Mirador"}
+]},
+{title:"6. Formações Vegetais",questions:[
+{n:75,cmd:"",text:"O Maranhão é ponto de encontro entre três biomas continentais: Amazônia, Cerrado e Caatinga, além de abrigar uma formação de transição exclusiva.",ans:"C",exp:"Correto — caracterização central da vegetação maranhense.",src:"Vegetação do Maranhão — Biomas"},
+{n:76,cmd:"",text:"A Floresta Amazônica ocupa o extremo leste do território maranhense.",ans:"E",exp:"A Floresta Amazônica ocupa o extremo OESTE do estado, não o leste.",src:"Vegetação do Maranhão — Amazônia"},
+{n:77,cmd:"",text:"O bioma Cerrado domina o sul do Maranhão, região onde se expandiu a moderna fronteira agrícola do MATOPIBA.",ans:"C",exp:"Correto — associação entre o Cerrado do sul maranhense e a expansão agrícola do MATOPIBA.",src:"Vegetação do Maranhão — Cerrado"},
+{n:78,cmd:"",text:"A Mata dos Cocais é a formação de transição entre a Amazônia e o Cerrado/Caatinga, ocupando a porção centro-leste do estado.",ans:"C",exp:"Correto — localização e caracterização da Mata dos Cocais.",src:"Vegetação do Maranhão — Mata dos Cocais"},
+{n:79,cmd:"",text:"A espécie de maior importância econômica na Mata dos Cocais maranhense é o buriti, seguida da carnaúba.",ans:"E",exp:"A espécie de maior importância econômica é o BABAÇU; o buriti e a carnaúba são espécies secundárias na mesma formação.",src:"Vegetação do Maranhão — Babaçu"},
+{n:80,cmd:"",text:"A Mata dos Cocais é o elemento que rende ao Maranhão o apelido de \"terra das palmeiras\".",ans:"C",exp:"Correto — associação entre a Mata dos Cocais e esse apelido do estado.",src:"Vegetação do Maranhão — Mata dos Cocais"},
+{n:81,cmd:"",text:"A Caatinga ocupa uma extensa área do território maranhense, cobrindo praticamente toda a metade leste do estado.",ans:"E",exp:"A Caatinga ocupa apenas uma PEQUENA porção do extremo leste do estado, e não toda a metade leste.",src:"Vegetação do Maranhão — Caatinga"},
+{n:82,cmd:"",text:"A presença de Caatinga no extremo leste do Maranhão é coerente com a tendência à semiaridez observada nessa mesma porção do território.",ans:"C",exp:"Correto — relação entre bioma e clima na mesma porção do estado.",src:"Vegetação do Maranhão — Caatinga e Clima"},
+{n:83,cmd:"",text:"O Maranhão abriga uma das maiores áreas contínuas de manguezal do mundo, concentrada, sobretudo, no litoral.",ans:"C",exp:"Correto — característica destacada da vegetação litorânea maranhense.",src:"Vegetação do Maranhão — Manguezais"},
+{n:84,cmd:"",text:"A Floresta dos Guarás, um dos manguezais mais extensos e conservados do Nordeste, está localizada a leste da capital São Luís.",ans:"E",exp:"Item baseado em questão real (CESPE/PM-MA): a Floresta dos Guarás está localizada a OESTE de São Luís, não a leste.",src:"Prova CESPE/PM-MA — Floresta dos Guarás"},
+{n:85,cmd:"",text:"Na Floresta dos Guarás, há grande concentração de ninhais e dormitórios de aves como o guará.",ans:"C",exp:"Item já cobrado em prova real (CESPE/PM-MA) como CORRETO.",src:"Prova CESPE/PM-MA — Floresta dos Guarás"},
+{n:86,cmd:"",text:"A APA das Reentrâncias Maranhenses, no litoral ocidental, protege parte da extensa área de manguezal do estado.",ans:"C",exp:"Correto — relação entre a unidade de conservação e a formação vegetal protegida.",src:"Vegetação do Maranhão — APAs"},
+{n:87,cmd:"",text:"A vegetação de Cerrado predomina no extremo oeste do Maranhão, na fronteira com o Pará.",ans:"E",exp:"O Cerrado predomina no SUL do estado (região de Balsas), não no extremo oeste (onde predomina a Floresta Amazônica).",src:"Vegetação do Maranhão — Cerrado"},
+{n:88,cmd:"",text:"As formações vegetais do Maranhão têm relação direta com a distribuição regional do clima estadual.",ans:"C",exp:"Correto — a distribuição de biomas acompanha, em linhas gerais, a variação climática regional do estado (Amazônia a oeste/úmido, Caatinga a leste/semiárido).",src:"Vegetação do Maranhão — Relação com clima"},
+{n:89,cmd:"",text:"O babaçu é uma espécie vegetal de importância apenas ecológica no Maranhão, sem relevância econômica ou social.",ans:"E",exp:"O babaçu tem grande relevância econômica e social no estado, sustentando a atividade extrativista de milhares de trabalhadoras rurais (as \"quebradeiras de coco babaçu\").",src:"Vegetação do Maranhão — Babaçu"},
+{n:90,cmd:"",text:"Restingas e manguezais são formações vegetais tipicamente associadas ao ambiente litorâneo do Maranhão.",ans:"C",exp:"Correto — associação entre essas formações e o litoral estadual.",src:"Vegetação do Maranhão — Litoral"}
+]},
+{title:"7. Geografia da População",questions:[
+{n:91,cmd:"",text:"Segundo o Censo Demográfico de 2022, o Maranhão tinha 6.776.699 habitantes, sendo o 12º estado mais populoso do país.",ans:"C",exp:"Correto — dado oficial do Censo 2022 (IBGE).",src:"Censo IBGE 2022"},
+{n:92,cmd:"",text:"O Maranhão é o estado mais populoso da região Nordeste, à frente da Bahia e de Pernambuco.",ans:"E",exp:"O Maranhão é o 4º estado mais populoso do Nordeste, não o mais populoso (posição ocupada pela Bahia).",src:"Censo IBGE 2022 — Nordeste"},
+{n:93,cmd:"",text:"A densidade demográfica do Maranhão, segundo o Censo 2022, é de 20,56 habitantes por quilômetro quadrado.",ans:"C",exp:"Correto — dado oficial do IBGE.",src:"Censo IBGE 2022 — Densidade"},
+{n:94,cmd:"",text:"O grau de urbanização do Maranhão, segundo o Censo 2022, é superior à média nacional, que fica em torno de 87%.",ans:"E",exp:"O grau de urbanização do Maranhão (≈71%) é INFERIOR à média nacional (≈87%), não superior.",src:"Censo IBGE 2022 — Urbanização"},
+{n:95,cmd:"",text:"Cerca de 70,93% da população maranhense vive em áreas urbanas, e 29,07% em áreas rurais, segundo o Censo 2022.",ans:"C",exp:"Correto — dados oficiais do Censo 2022 para o estado.",src:"Censo IBGE 2022 — Urbano/Rural"},
+{n:96,cmd:"",text:"Segundo o Censo 2022, as mulheres representam a maioria da população maranhense, com cerca de 50,87% do total.",ans:"C",exp:"Correto — leve maioria feminina na população do estado.",src:"Censo IBGE 2022 — Gênero"},
+{n:97,cmd:"",text:"O povoamento histórico do Maranhão concentrou-se, sobretudo, no interior sul do estado, a partir do século XVII.",ans:"E",exp:"O povoamento histórico concentrou-se, sobretudo, no LITORAL (a partir de São Luís, fundada em 1612) e ao longo dos vales do Itapecuru e do Mearim; o interior sul foi povoado mais tardiamente.",src:"Geografia da População — Povoamento"},
+{n:98,cmd:"",text:"São Luís, capital do Maranhão, foi fundada em 1612.",ans:"C",exp:"Correto — data de fundação da capital maranhense.",src:"História do Maranhão — São Luís"},
+{n:99,cmd:"",text:"O interior sul do Maranhão, região de Balsas, foi povoado antes do litoral do estado.",ans:"E",exp:"O litoral (a partir de São Luís) foi povoado primeiro; o interior sul foi ocupado mais tardiamente, sobretudo a partir da pecuária e, mais recentemente, da fronteira agrícola.",src:"Geografia da População — Povoamento"},
+{n:100,cmd:"",text:"Entre os movimentos populacionais atuais do Maranhão está a migração de maranhenses para estados como São Paulo e o Distrito Federal, em busca de trabalho.",ans:"C",exp:"Correto — um dos padrões migratórios atuais do estado.",src:"Geografia da População — Migração"},
+{n:101,cmd:"",text:"A fronteira agrícola do Sul do Maranhão (região de Balsas/MATOPIBA) tornou-se, nas últimas décadas, uma área de expulsão populacional, e não de atração.",ans:"E",exp:"Ao contrário: a região tornou-se um polo de ATRAÇÃO migratória, inclusive dentro do próprio estado, em razão da expansão da fronteira agrícola.",src:"Geografia da População — MATOPIBA"},
+{n:102,cmd:"",text:"Imperatriz é o segundo maior município do Maranhão em população, localizado na divisa com Tocantins e Pará.",ans:"C",exp:"Correto — Imperatriz é o principal polo populacional e econômico do interior maranhense.",src:"Geografia da População — Imperatriz"},
+{n:103,cmd:"",text:"O êxodo rural interno do Maranhão direciona-se, sobretudo, para São Luís e sua região metropolitana.",ans:"C",exp:"Correto — um dos padrões de movimento populacional interno do estado.",src:"Geografia da População — Êxodo rural"},
+{n:104,cmd:"",text:"A densidade demográfica do Maranhão é homogênea em todo o território estadual, sem grandes vazios demográficos.",ans:"E",exp:"A densidade demográfica maranhense é desigual, com grandes vazios demográficos no interior do estado, apesar da densidade média relativamente baixa (20,56 hab./km²).",src:"Geografia da População — Densidade"}
+]},
+{title:"8. Agricultura Maranhense",questions:[
+{n:105,cmd:"",text:"A agricultura maranhense é marcada por uma forte dualidade regional entre uma agricultura empresarial no Sul do estado e a agricultura familiar no restante do território.",ans:"C",exp:"Correto — dualidade central da agricultura maranhense.",src:"Agricultura do Maranhão"},
+{n:106,cmd:"",text:"A agricultura empresarial do Sul do Maranhão está concentrada, sobretudo, na Baixada Maranhense.",ans:"E",exp:"A agricultura empresarial concentra-se no SUL do estado (região de Balsas/MATOPIBA), e não na Baixada Maranhense, onde predomina a agricultura familiar tradicional.",src:"Agricultura do Maranhão — Dualidade"},
+{n:107,cmd:"",text:"A soja é hoje o principal produto agrícola maranhense em valor e em área plantada.",ans:"C",exp:"Correto — a soja lidera a produção agrícola do estado.",src:"Agricultura do Maranhão — Soja"},
+{n:108,cmd:"",text:"Balsas e Tasso Fragoso são os maiores polos produtores de grãos do Maranhão.",ans:"C",exp:"Correto — principais municípios produtores de soja e outros grãos no estado.",src:"Agricultura do Maranhão — Polos de grãos"},
+{n:109,cmd:"",text:"A expansão da soja no Maranhão está associada à fronteira agrícola do MATOPIBA, sigla que reúne Maranhão, Tocantins, Piauí e Bahia.",ans:"C",exp:"Correto — o Maranhão é um dos quatro estados que compõem o MATOPIBA.",src:"MATOPIBA — Fronteira agrícola"},
+{n:110,cmd:"",text:"O milho é cultivado no Maranhão, sobretudo, como safrinha, em sucessão à soja, no mesmo ano agrícola.",ans:"C",exp:"Correto — padrão de rotação/sucessão característico da região Sul do estado.",src:"Agricultura do Maranhão — Milho"},
+{n:111,cmd:"",text:"O algodão é uma cultura de agricultura familiar tradicional no Maranhão, cultivada principalmente na Baixada Maranhense.",ans:"E",exp:"O algodão é cultivado em grande escala na agricultura EMPRESARIAL do Sul do estado, em rotação com soja e milho — não é cultura de agricultura familiar da Baixada.",src:"Agricultura do Maranhão — Algodão"},
+{n:112,cmd:"",text:"O arroz e a mandioca são culturas historicamente centrais na agricultura familiar maranhense, sobretudo na Baixada Maranhense e no vale do Mearim.",ans:"C",exp:"Correto — culturas tradicionais da agricultura familiar do estado.",src:"Agricultura do Maranhão — Agricultura familiar"},
+{n:113,cmd:"",text:"A agricultura familiar do Maranhão está concentrada, sobretudo, na região de Balsas, no sul do estado.",ans:"E",exp:"A agricultura familiar tradicional está mais associada à Baixada Maranhense e ao vale do Mearim; Balsas é o polo da agricultura empresarial (soja).",src:"Agricultura do Maranhão — Dualidade"},
+{n:114,cmd:"",text:"A pecuária bovina de corte no Maranhão é extensiva e vem se expandindo com o avanço da fronteira agrícola no Sul/Sudoeste do estado.",ans:"C",exp:"Correto — expansão da pecuária associada à fronteira agrícola.",src:"Agricultura do Maranhão — Pecuária"},
+{n:115,cmd:"",text:"A Baixada Maranhense se destaca pela bubalinocultura, uma das mais expressivas do país nessa modalidade.",ans:"C",exp:"Correto — criação de búfalos, adaptada ao regime de áreas alagadas da Baixada.",src:"Agricultura do Maranhão — Bubalinocultura"},
+{n:116,cmd:"",text:"A bubalinocultura é mais comum no Sul do Maranhão do que na Baixada Maranhense, por conta do clima mais seco dessa região.",ans:"E",exp:"Ao contrário: a bubalinocultura concentra-se na Baixada Maranhense, adaptada às áreas alagadas — não no Sul do estado, de clima mais seco e vocação para pecuária bovina extensiva.",src:"Agricultura do Maranhão — Bubalinocultura"},
+{n:117,cmd:"",text:"Os búfalos se adaptam bem a áreas periodicamente alagadas, o que explica sua concentração na Baixada Maranhense.",ans:"C",exp:"Correto — relação entre a espécie criada e o ambiente característico da região.",src:"Agricultura do Maranhão — Búfalos"},
+{n:118,cmd:"",text:"A expansão das fronteiras agrícolas no Maranhão, nos últimos anos, ocorreu em razão das demandas da sociedade pela preservação do meio ambiente.",ans:"E",exp:"Item baseado em questão real (CESPE/PM-MA): a expansão da fronteira agrícola é motivada, essencialmente, pela demanda de mercado por commodities, e não por demandas de preservação ambiental.",src:"Prova CESPE/PM-MA — Fronteira agrícola"},
+{n:119,cmd:"",text:"O agronegócio maranhense é voltado, principalmente, para o abastecimento do mercado interno do estado.",ans:"E",exp:"O agronegócio do Maranhão (como a soja de Balsas/MATOPIBA) é fortemente orientado à EXPORTAÇÃO, e não principalmente ao mercado interno.",src:"Agricultura do Maranhão — Exportação"},
+{n:120,cmd:"",text:"O termo \"agronegócio\" é, por parte da literatura crítica, entendido como uma construção geográfico-ideológica que renova a imagem da agricultura patronal/capitalista.",ans:"C",exp:"Correto — leitura crítica também aplicável ao caso maranhense (ex.: Bernardo Mançano Fernandes).",src:"Agricultura do Maranhão — Conceito de agronegócio"},
+{n:121,cmd:"",text:"A produção de soja no Sul do Maranhão depende, para seu escoamento, da infraestrutura de transporte descrita no tópico de malha viária, como a Ferrovia Norte-Sul.",ans:"C",exp:"Correto — integração entre agricultura e infraestrutura de transporte no estado.",src:"Agricultura do Maranhão — Logística"},
+{n:122,cmd:"",text:"A dualidade entre agricultura empresarial e agricultura familiar no Maranhão é um fenômeno exclusivo do estado, sem relação com o padrão observado no restante do Brasil.",ans:"E",exp:"Essa dualidade reproduz, em escala estadual, o mesmo padrão observado na escala nacional entre agronegócio e agricultura familiar.",src:"Agricultura do Maranhão — Dualidade"}
+]},
+{title:"9. Extrativismo",questions:[
+{n:123,cmd:"",text:"A persistência do extrativismo no Maranhão mostra que a industrialização tardia e a expansão da fronteira agrícola não extinguiram essa atividade no estado.",ans:"C",exp:"Correto — conclusão sustentada pela permanência de atividades como o extrativismo do babaçu.",src:"Extrativismo do Maranhão"},
+{n:124,cmd:"",text:"O Maranhão é o maior produtor nacional de amêndoa de babaçu.",ans:"C",exp:"Correto — posição de destaque do estado nesse extrativismo vegetal.",src:"Extrativismo do Maranhão — Babaçu"},
+{n:125,cmd:"",text:"As \"quebradeiras de coco babaçu\" são trabalhadores rurais, majoritariamente homens, organizados na extração do babaçu.",ans:"E",exp:"As \"quebradeiras de coco babaçu\" são majoritariamente MULHERES, e não homens.",src:"Extrativismo do Maranhão — Quebradeiras"},
+{n:126,cmd:"",text:"O Movimento Interestadual das Quebradeiras de Coco Babaçu (MIQCB) defende o livre acesso das quebradeiras aos babaçuais.",ans:"C",exp:"Correto — pauta central do movimento.",src:"Extrativismo do Maranhão — MIQCB"},
+{n:127,cmd:"",text:"Além do babaçu, o extrativismo vegetal maranhense também inclui a carnaúba e o buriti.",ans:"C",exp:"Correto — outras espécies extraídas na Mata dos Cocais.",src:"Extrativismo do Maranhão — Espécies"},
+{n:128,cmd:"",text:"O extrativismo animal no Maranhão inclui a pesca de camarão e peixes no litoral e nas reentrâncias maranhenses.",ans:"C",exp:"Correto — atividade extrativista relevante no litoral do estado.",src:"Extrativismo do Maranhão — Pesca"},
+{n:129,cmd:"",text:"O extrativismo de caranguejo, no Maranhão, está associado principalmente às áreas de Cerrado do sul do estado.",ans:"E",exp:"O extrativismo de caranguejo está associado aos MANGUEZAIS do litoral, e não às áreas de Cerrado do sul do estado.",src:"Extrativismo do Maranhão — Caranguejo"},
+{n:130,cmd:"",text:"O minério de ferro processado e exportado via Maranhão é extraído dentro do próprio território maranhense, na região de Carajás.",ans:"E",exp:"A extração do minério de ferro de Carajás ocorre no Pará; o Maranhão participa como corredor de escoamento (ferrovia e porto), não como área extratora do minério.",src:"Extrativismo do Maranhão — Minério de Carajás"},
+{n:131,cmd:"",text:"O Maranhão é essencial na cadeia produtiva do minério de ferro de Carajás por sediar o principal terminal portuário de escoamento desse minério.",ans:"C",exp:"Correto — papel do Porto de Ponta da Madeira, em São Luís, no escoamento do minério de Carajás.",src:"Extrativismo do Maranhão — Porto de Ponta da Madeira"},
+{n:132,cmd:"",text:"A Alumar, em São Luís, está relacionada ao extrativismo/processamento mineral de bauxita e alumina.",ans:"C",exp:"Correto — atividade da Alumar no estado.",src:"Extrativismo do Maranhão — Alumar"},
+{n:133,cmd:"",text:"A atividade extrativista do babaçu tem relevância apenas econômica no Maranhão, sem qualquer dimensão social organizada.",ans:"E",exp:"A atividade tem relevância econômica E social, com organização própria das quebradeiras de coco babaçu, inclusive por meio de movimentos como o MIQCB.",src:"Extrativismo do Maranhão — Babaçu"},
+{n:134,cmd:"",text:"O extrativismo vegetal, animal e mineral são as três modalidades clássicas de extrativismo presentes no Maranhão.",ans:"C",exp:"Correto — classificação central do tópico.",src:"Extrativismo do Maranhão — Modalidades"}
+]},
+{title:"10. Parque Industrial",questions:[
+{n:135,cmd:"",text:"A industrialização do Maranhão é considerada tardia, tendo se iniciado apenas no fim da década de 1960.",ans:"C",exp:"Correto — caracterização central do processo de industrialização estadual.",src:"Indústria do Maranhão"},
+{n:136,cmd:"",text:"O impulso decisivo à industrialização maranhense ocorreu na década de 1970, associado ao II PND e à criação de superintendências regionais como a SUDAM e a SUDENE.",ans:"C",exp:"Correto — contexto histórico do impulso industrial no estado.",src:"Indústria do Maranhão — II PND"},
+{n:137,cmd:"",text:"A construção da rodovia Belém-Brasília não teve qualquer relação com o início da industrialização maranhense.",ans:"E",exp:"A construção da Belém-Brasília e de estradas regionais está associada justamente ao início do processo de industrialização tardia do Maranhão, no fim da década de 1960.",src:"Indústria do Maranhão — Belém-Brasília"},
+{n:138,cmd:"",text:"A Alumar, em São Luís, é uma siderúrgica produtora de ferro-gusa e aços inoxidáveis.",ans:"E",exp:"Item baseado em questão real (CESPE/PM-MA), considerado ERRADO: a Alumar é um consórcio de ALUMÍNIO, produtor de alumina e alumínio primário, não uma siderúrgica.",src:"Prova CESPE/PM-MA — Alumar"},
+{n:139,cmd:"",text:"A Alumar processa bauxita para produzir alumina e alumínio primário.",ans:"C",exp:"Correto — atividade real da Alumar em São Luís.",src:"Indústria do Maranhão — Alumar"},
+{n:140,cmd:"",text:"Açailândia é um polo relevante de siderurgia associado ao corredor Carajás, no Maranhão.",ans:"C",exp:"Correto — perfil siderúrgico associado a essa cidade, diferente do perfil de alumínio da Alumar.",src:"Indústria do Maranhão — Açailândia"},
+{n:141,cmd:"",text:"A indústria de transformação maranhense concentra-se, sobretudo, no Distrito Industrial da Grande São Luís.",ans:"C",exp:"Correto — principal área de concentração industrial de transformação do estado.",src:"Indústria do Maranhão — Distrito Industrial"},
+{n:142,cmd:"",text:"A indústria de transformação do Maranhão inclui o beneficiamento de produtos agrícolas e extrativos, como arroz e óleo de babaçu.",ans:"C",exp:"Correto — exemplos de indústria de transformação ligada à produção agrícola e extrativa do estado.",src:"Indústria do Maranhão — Transformação"},
+{n:143,cmd:"",text:"A pelotização de minério de ferro, presente no Maranhão, está ligada à cadeia produtiva da mineradora Vale.",ans:"C",exp:"Correto — relação da indústria de base maranhense com a cadeia do minério de Carajás.",src:"Indústria do Maranhão — Pelotização"},
+{n:144,cmd:"",text:"A SUDENE foi criada especificamente para atender ao desenvolvimento industrial do Maranhão, sem relação com os demais estados do Nordeste.",ans:"E",exp:"A SUDENE é um órgão de desenvolvimento regional voltado a todo o Nordeste, e não uma criação específica para o Maranhão.",src:"Indústria do Maranhão — SUDENE"},
+{n:145,cmd:"",text:"A indústria têxtil e moveleira integra o conjunto de indústrias de transformação presentes no Maranhão.",ans:"C",exp:"Correto — segmentos presentes na indústria de transformação estadual.",src:"Indústria do Maranhão — Têxtil e moveleira"},
+{n:146,cmd:"",text:"A Alumar e o polo siderúrgico de Açailândia produzem, ambos, o mesmo tipo de bem industrial (aço).",ans:"E",exp:"São perfis distintos: a Alumar produz alumínio/alumina; Açailândia tem perfil siderúrgico (associado ao ferro/aço) — não produzem o mesmo bem.",src:"Indústria do Maranhão — Alumar vs Açailândia"},
+{n:147,cmd:"",text:"O II PND (Plano Nacional de Desenvolvimento) teve papel relevante no impulso à industrialização do Maranhão na década de 1970.",ans:"C",exp:"Correto — contexto de política de desenvolvimento nacional que impulsionou a industrialização estadual.",src:"Indústria do Maranhão — II PND"},
+{n:148,cmd:"",text:"A indústria de base maranhense está mais associada à produção de bens de consumo não duráveis do que à metalurgia e à mineração.",ans:"E",exp:"A indústria de base do Maranhão está mais associada à metalurgia (alumínio) e à cadeia mineral (pelotização de ferro, siderurgia), e não a bens de consumo não duráveis.",src:"Indústria do Maranhão — Indústria de base"}
+]},
+{title:"11. Setor Terciário",questions:[
+{n:149,cmd:"",text:"Imperatriz é o principal polo comercial do interior do Maranhão.",ans:"C",exp:"Correto — posição de destaque de Imperatriz no comércio do interior estadual.",src:"Setor Terciário do Maranhão"},
+{n:150,cmd:"",text:"São Luís é o principal polo comercial do interior maranhense, à frente de Imperatriz.",ans:"E",exp:"São Luís é a capital e polo estadual, mas o principal polo comercial do INTERIOR é Imperatriz, não São Luís.",src:"Setor Terciário do Maranhão — Polos comerciais"},
+{n:151,cmd:"",text:"Caxias, Balsas e Açailândia funcionam como centros de distribuição comercial para seus respectivos entornos regionais.",ans:"C",exp:"Correto — papel desses municípios como polos regionais de comércio.",src:"Setor Terciário do Maranhão — Polos regionais"},
+{n:152,cmd:"",text:"A cobertura de telecomunicações no Maranhão é homogênea, sem diferenças relevantes entre a capital e o interior do estado.",ans:"E",exp:"Há desigualdade de cobertura entre a capital/região metropolitana e o interior, sobretudo em áreas rurais e na Baixada Maranhense.",src:"Setor Terciário do Maranhão — Telecomunicações"},
+{n:153,cmd:"",text:"A Baixada Maranhense está entre as áreas do estado com maior desigualdade de cobertura em telecomunicações.",ans:"C",exp:"Correto — uma das áreas mais afetadas pela desigualdade digital no estado.",src:"Setor Terciário do Maranhão — Desigualdade digital"},
+{n:154,cmd:"",text:"O setor terciário de transportes no Maranhão é fortemente puxado pela logística de escoamento da produção agromineral.",ans:"C",exp:"Correto — relação entre transportes e a exportação de grãos/minério pelo Complexo Portuário de São Luís.",src:"Setor Terciário do Maranhão — Transportes"},
+{n:155,cmd:"",text:"O crescimento do comércio em Imperatriz está associado à sua localização na divisa com os estados do Tocantins e do Pará.",ans:"C",exp:"Correto — posição geográfica estratégica de Imperatriz.",src:"Setor Terciário do Maranhão — Imperatriz"},
+{n:156,cmd:"",text:"O setor terciário maranhense inclui comércio, telecomunicações e transportes, entre outros serviços.",ans:"C",exp:"Correto — composição do setor terciário abordada no tópico.",src:"Setor Terciário do Maranhão — Composição"},
+{n:157,cmd:"",text:"A desigualdade digital no Maranhão segue um padrão distinto do observado no restante do Brasil, sendo mais intensa nas áreas metropolitanas do que no interior.",ans:"E",exp:"Segue o mesmo padrão nacional: a desigualdade é mais intensa no INTERIOR/áreas rurais do que nas áreas metropolitanas.",src:"Setor Terciário do Maranhão — Desigualdade digital"},
+{n:158,cmd:"",text:"O comércio maranhense concentra-se exclusivamente em São Luís, sem polos regionais relevantes no interior.",ans:"E",exp:"Há polos comerciais relevantes no interior, com destaque para Imperatriz, além de Caxias, Balsas e Açailândia.",src:"Setor Terciário do Maranhão — Polos comerciais"}
+]},
+{title:"12. Malha Viária",questions:[
+{n:159,cmd:"",text:"No Maranhão, assim como no restante do Brasil, o modal rodoviário é predominante na matriz de transportes.",ans:"C",exp:"Correto — mesmo padrão nacional de predomínio rodoviário.",src:"Malha Viária do Maranhão"},
+{n:160,cmd:"",text:"A BR-135 é o principal eixo rodoviário norte-sul do Maranhão, ligando São Luís ao sul do estado e a Brasília.",ans:"C",exp:"Correto — papel central da BR-135 na malha viária estadual.",src:"Malha Viária do Maranhão — BR-135"},
+{n:161,cmd:"",text:"As rodovias federais BR-222, BR-316, BR-010 e BR-226 conectam a capital maranhense às demais regiões do estado e aos estados vizinhos.",ans:"C",exp:"Correto — rodovias federais relevantes que cortam o estado, além da BR-135.",src:"Malha Viária do Maranhão — Rodovias federais"},
+{n:162,cmd:"",text:"A Estrada de Ferro Carajás (EFC) liga a mina de Carajás, no Pará, ao Porto de Ponta da Madeira, em São Luís.",ans:"C",exp:"Correto — trajeto da EFC.",src:"Malha Viária do Maranhão — EFC"},
+{n:163,cmd:"",text:"A Estrada de Ferro Carajás tem extensão aproximada de 900 km.",ans:"C",exp:"Correto — extensão aproximada da EFC.",src:"Malha Viária do Maranhão — EFC"},
+{n:164,cmd:"",text:"A Estrada de Ferro Carajás é utilizada, sobretudo, para o transporte de soja produzida no Sul do Maranhão.",ans:"E",exp:"A EFC é utilizada, sobretudo, para o transporte de MINÉRIO DE FERRO de Carajás; o escoamento da soja do MATOPIBA está mais associado à Ferrovia Norte-Sul.",src:"Malha Viária do Maranhão — EFC vs FNS"},
+{n:165,cmd:"",text:"A Ferrovia Norte-Sul conecta o corredor de exportação maranhense à malha ferroviária do Centro-Sul do país, sendo relevante para o escoamento da soja do MATOPIBA.",ans:"C",exp:"Correto — papel da Ferrovia Norte-Sul na logística de exportação de grãos.",src:"Malha Viária do Maranhão — Ferrovia Norte-Sul"},
+{n:166,cmd:"",text:"A Estrada de Ferro Carajás e a Ferrovia Norte-Sul têm exatamente a mesma função na logística de exportação maranhense.",ans:"E",exp:"Têm funções distintas: a EFC é voltada, sobretudo, ao minério de ferro; a Ferrovia Norte-Sul, à integração com o Centro-Sul e ao escoamento de grãos.",src:"Malha Viária do Maranhão — EFC vs FNS"},
+{n:167,cmd:"",text:"A malha ferroviária do Maranhão é pouco relevante para a economia do estado, sendo o modal rodoviário o único de peso na exportação estadual.",ans:"E",exp:"A malha ferroviária (EFC e Ferrovia Norte-Sul) é altamente relevante para a exportação maranhense, sobretudo de minério e grãos — não é pouco relevante.",src:"Malha Viária do Maranhão — Ferrovias"},
+{n:168,cmd:"",text:"A malha viária do Maranhão tem papel central na conexão entre a fronteira agrícola do Sul do estado e o Complexo Portuário de São Luís.",ans:"C",exp:"Correto — função logística central da malha viária estadual.",src:"Malha Viária do Maranhão — Logística"},
+{n:169,cmd:"",text:"A BR-135 conecta São Luís apenas a cidades litorâneas do estado, sem alcançar o interior sul.",ans:"E",exp:"A BR-135 é justamente o eixo que liga São Luís ao SUL do estado e a Brasília — não se restringe às cidades litorâneas.",src:"Malha Viária do Maranhão — BR-135"},
+{n:170,cmd:"",text:"A Ferrovia Norte-Sul, no trecho maranhense, integra-se ao corredor logístico que também envolve o Porto do Itaqui.",ans:"C",exp:"Correto — integração entre ferrovia e porto no corredor de exportação estadual.",src:"Malha Viária do Maranhão — FNS e Itaqui"},
+{n:171,cmd:"",text:"O Maranhão não possui nenhuma ferrovia de relevância nacional para a exportação de commodities.",ans:"E",exp:"O Maranhão possui duas ferrovias de grande relevância nacional: a Estrada de Ferro Carajás e a Ferrovia Norte-Sul.",src:"Malha Viária do Maranhão — Ferrovias"},
+{n:172,cmd:"",text:"A extensão da Estrada de Ferro Carajás é significativamente menor que a de rodovias como a BR-135 dentro do território maranhense.",ans:"E",exp:"A EFC tem cerca de 900 km em seu trajeto total (PA-MA), extensão comparável e relevante frente aos eixos rodoviários — não é corretamente descrita como 'significativamente menor'.",src:"Malha Viária do Maranhão — EFC"}
+]},
+{title:"13. Portos e Aeroportos",questions:[
+{n:173,cmd:"",text:"O Complexo Portuário de São Luís reúne três terminais dentro do Golfão Maranhense, favorecido por águas profundas naturais.",ans:"C",exp:"Correto — característica central do complexo portuário estadual.",src:"Portos do Maranhão"},
+{n:174,cmd:"",text:"O Porto do Itaqui é um terminal privado, administrado pela mineradora Vale.",ans:"E",exp:"O Porto do Itaqui é um porto PÚBLICO, administrado pelo Estado (via EMAP); o terminal privado da Vale é o de Ponta da Madeira.",src:"Portos do Maranhão — Itaqui vs Ponta da Madeira"},
+{n:175,cmd:"",text:"O Porto do Itaqui tem perfil multicarga, movimentando grãos, combustíveis, contêineres e veículos.",ans:"C",exp:"Correto — perfil diversificado do Porto do Itaqui.",src:"Portos do Maranhão — Itaqui"},
+{n:176,cmd:"",text:"O Porto do Itaqui é a principal porta de entrada de combustíveis do Brasil.",ans:"C",exp:"Correto — papel de destaque do Itaqui na importação de combustíveis do país.",src:"Portos do Maranhão — Itaqui"},
+{n:177,cmd:"",text:"Em 2024, o Porto do Itaqui movimentou cerca de 34 milhões de toneladas, mantendo-se como o 4º maior porto público do Brasil.",ans:"C",exp:"Correto — dado de movimentação de carga referente a 2024.",src:"Portos do Maranhão — Itaqui 2024"},
+{n:178,cmd:"",text:"O Porto de Ponta da Madeira é um terminal público, administrado pelo governo do Maranhão.",ans:"E",exp:"O Porto de Ponta da Madeira é um terminal PRIVADO, da mineradora Vale — não é público nem administrado pelo governo estadual.",src:"Portos do Maranhão — Ponta da Madeira"},
+{n:179,cmd:"",text:"O Porto de Ponta da Madeira é especializado na exportação de minério de ferro vindo de Carajás, no Pará.",ans:"C",exp:"Correto — função central do terminal de Ponta da Madeira.",src:"Portos do Maranhão — Ponta da Madeira"},
+{n:180,cmd:"",text:"Em 2024, o Porto de Ponta da Madeira movimentou cerca de 176 milhões de toneladas, o maior volume entre os terminais privados do Brasil.",ans:"C",exp:"Correto — dado de movimentação de carga referente a 2024 (175,98 milhões de toneladas).",src:"Portos do Maranhões — Ponta da Madeira 2024"},
+{n:181,cmd:"",text:"O Porto do Itaqui movimenta, em volume total, mais carga do que o Porto de Ponta da Madeira.",ans:"E",exp:"Ao contrário: o Porto de Ponta da Madeira (≈176 milhões de t em 2024) movimenta muito mais carga que o Porto do Itaqui (≈34 milhões de t em 2024).",src:"Portos do Maranhão — Comparação"},
+{n:182,cmd:"",text:"O Porto da Alumar é um terminal privado voltado à movimentação de bauxita, alumina e alumínio.",ans:"C",exp:"Correto — perfil do terminal da Alumar.",src:"Portos do Maranhão — Alumar"},
+{n:183,cmd:"",text:"O principal aeroporto do Maranhão é o Aeroporto Internacional Marechal Cunha Machado, em São Luís.",ans:"C",exp:"Correto — principal aeroporto do estado.",src:"Aeroportos do Maranhão"},
+{n:184,cmd:"",text:"O Aeroporto de Imperatriz é o principal aeroporto internacional do estado do Maranhão.",ans:"E",exp:"O principal aeroporto (e o de perfil internacional) é o Marechal Cunha Machado, em São Luís; o de Imperatriz é um aeroporto regional relevante, mas não o principal do estado.",src:"Aeroportos do Maranhão — Imperatriz"},
+{n:185,cmd:"",text:"As águas profundas naturais do Golfão Maranhense constituem vantagem logística importante para a atracação de grandes navios no Complexo Portuário de São Luís.",ans:"C",exp:"Correto — vantagem natural do sítio portuário de São Luís.",src:"Portos do Maranhão — Golfão Maranhense"},
+{n:186,cmd:"",text:"Em conjunto, Itaqui, Ponta da Madeira e Alumar formam um dos maiores complexos portuários do Brasil em volume de carga movimentada.",ans:"C",exp:"Correto — relevância do Complexo Portuário de São Luís no cenário portuário nacional.",src:"Portos do Maranhão — Complexo Portuário"}
+]},
+{title:"14. Cultura Maranhense",questions:[
+{n:187,cmd:"",text:"O Bumba-meu-boi é a principal manifestação cultural popular do Maranhão, celebrada sobretudo em junho.",ans:"C",exp:"Correto — caracterização central da manifestação.",src:"Cultura Maranhense — Bumba-meu-boi"},
+{n:188,cmd:"",text:"Os cinco sotaques do Bumba-meu-boi maranhense são: Zabumba, Matraca, Orquestra, Costa de Mão e Baixada.",ans:"C",exp:"Correto — lista dos cinco sotaques regionais.",src:"Cultura Maranhense — Sotaques do Bumba"},
+{n:189,cmd:"",text:"O Tambor de Crioula é uma dança de matriz europeia, trazida ao Maranhão pelos colonizadores portugueses.",ans:"E",exp:"O Tambor de Crioula é uma dança de matriz AFRO-BRASILEIRA, e não de matriz europeia.",src:"Cultura Maranhense — Tambor de Crioula"},
+{n:190,cmd:"",text:"A umbigada é um elemento central e distintivo do Tambor de Crioula.",ans:"C",exp:"Correto — toque de umbigos entre as dançarinas, marca característica dessa manifestação.",src:"Cultura Maranhense — Tambor de Crioula"},
+{n:191,cmd:"",text:"O Tambor de Crioula, apesar de sua relevância cultural, ainda não obteve reconhecimento oficial como Patrimônio Cultural do Brasil.",ans:"E",exp:"O Tambor de Crioula JÁ é reconhecido oficialmente como Patrimônio Cultural do Brasil — a afirmação de que 'ainda não obteve reconhecimento' está incorreta.",src:"Cultura Maranhense — Patrimônio"},
+{n:192,cmd:"",text:"O Tambor de Mina e o Terecô são as principais expressões religiosas de matriz africana no Maranhão.",ans:"C",exp:"Correto — religiosidade afro-maranhense.",src:"Cultura Maranhense — Religião afro"},
+{n:193,cmd:"",text:"São Luís é conhecida como a \"Jamaica Brasileira\" por sua forte cultura reggae.",ans:"C",exp:"Correto — apelido consagrado da capital maranhense.",src:"Cultura Maranhense — Reggae"},
+{n:194,cmd:"",text:"As \"radiolas\" são tradicionais festas populares associadas à cultura reggae de São Luís.",ans:"C",exp:"Correto — expressão típica da cultura reggae ludovicense.",src:"Cultura Maranhense — Radiolas"},
+{n:195,cmd:"",text:"O Centro Histórico de São Luís foi reconhecido como Patrimônio Cultural da Humanidade pela UNESCO ainda no século XIX.",ans:"E",exp:"O reconhecimento pela UNESCO ocorreu em 1997 — no século XX, e não no século XIX.",src:"Cultura Maranhense — UNESCO"},
+{n:196,cmd:"",text:"A arquitetura colonial do Centro Histórico de São Luís é marcada, entre outros elementos, pelo uso de azulejos portugueses.",ans:"C",exp:"Correto — característica arquitetônica marcante do centro histórico.",src:"Cultura Maranhense — Arquitetura"},
+{n:197,cmd:"",text:"Alcântara tornou-se Patrimônio Histórico Nacional apenas após a instalação do Centro de Lançamento de foguetes em seu território, na década de 1980.",ans:"E",exp:"O tombamento de Alcântara como Patrimônio Histórico Nacional é de 1948 — bem anterior à instalação do Centro de Lançamento, não posterior a ela.",src:"Cultura Maranhense — Alcântara"},
+{n:198,cmd:"",text:"Alcântara sedia, atualmente, o Centro de Lançamento de foguetes do Brasil, além de seu patrimônio histórico colonial tombado.",ans:"C",exp:"Correto — combinação pouco usual entre patrimônio histórico e infraestrutura espacial no mesmo município.",src:"Cultura Maranhense — Alcântara"},
+{n:199,cmd:"",text:"O arroz de cuxá, prato típico maranhense, é preparado com a folha da vinagreira.",ans:"C",exp:"Correto — ingrediente característico do prato típico do estado.",src:"Cultura Maranhense — Culinária"},
+{n:200,cmd:"",text:"A torta de camarão é um prato típico da culinária maranhense, refletindo influências indígena, africana e portuguesa.",ans:"C",exp:"Correto — síntese das influências étnicas na culinária maranhense.",src:"Cultura Maranhense — Culinária"}
+]}
+];
+
+const answers={};
+const container=document.getElementById('quizContainer');
+let totalQuestions=0;
+topics.forEach(t=>totalQuestions+=t.questions.length);
+
+function renderQuiz(){
+    container.innerHTML='';
+    topics.forEach((topic,ti)=>{
+        const section=document.createElement('div');
+        section.className='topic-section';
+        section.innerHTML='<div class="topic-title">'+topic.title+'</div><div class="topic-count">'+topic.questions.length+' questões</div>';
+        topic.questions.forEach((q)=>{
+            totalQuestions++;
+            const card=document.createElement('div');
+            card.className='question-card';
+            card.id='q-'+q.n;
+            const cmdHTML=q.cmd?'<div class="q-command">'+q.cmd+'</div>':'';
+            card.innerHTML='<div class="q-header"><span class="q-num">Item '+q.n+'</span><span class="q-status pending" id="status-'+q.n+'">Pendente</span></div>'+cmdHTML+'<div class="q-text">'+q.text+'</div><div class="q-buttons"><button class="btn-answer" id="btnC-'+q.n+'" onclick="answer('+q.n+',\'C\')">✓ Certo</button><button class="btn-answer" id="btnE-'+q.n+'" onclick="answer('+q.n+',\'E\')">✗ Errado</button></div><div class="explanation" id="exp-'+q.n+'"><div class="exp-gabarito '+(q.ans==='C'?'c':'e')+'">⚡ Gabarito: '+(q.ans==='C'?'Certo (C)':'Errado (E)')+'</div><div class="exp-text">📖 '+q.exp+'</div><div class="exp-source">🔍 Fonte: '+q.src+'</div></div>';
+            section.appendChild(card);
+        });
+        container.appendChild(section);
+    });
+}
+
+function answer(qNum,choice){
+    if(answers[qNum])return;
+    const q=findQuestion(qNum);
+    if(!q)return;
+    answers[qNum]=choice;
+    const isCorrect=choice===q.ans;
+    const btnC=document.getElementById('btnC-'+qNum);
+    const btnE=document.getElementById('btnE-'+qNum);
+    const exp=document.getElementById('exp-'+qNum);
+    const status=document.getElementById('status-'+qNum);
+    const card=document.getElementById('q-'+qNum);
+    if(choice==='C'){btnC.className='btn-answer '+(isCorrect?'selected-correct':'selected-wrong');}
+    else{btnE.className='btn-answer '+(isCorrect?'selected-correct':'selected-wrong');}
+    btnC.classList.add('disabled');btnE.classList.add('disabled');
+    btnC.onclick=null;btnE.onclick=null;
+    exp.className='explanation show '+(isCorrect?'correct':'wrong');
+    status.className='q-status '+(isCorrect?'correct':'wrong');
+    status.textContent=isCorrect?'✓ Correto':'✗ Errado';
+    card.classList.add('answered');
+    if(isCorrect){card.classList.add('correct-answer');}
+    else{card.classList.add('wrong-answer');}
+    updateStats();
+}
+
+function findQuestion(n){
+    for(let t of topics){for(let q of t.questions){if(q.n===n)return q;}}
+    return null;
+}
+
+function updateStats(){
+    let certas=0,erradas=0,branco=0;
+    topics.forEach(t=>{
+        t.questions.forEach(q=>{
+            if(!answers[q.n])branco++;
+            else if(answers[q.n]===q.ans)certas++;
+            else erradas++;
+        });
+    });
+    const restante=totalQuestions-certas-erradas;
+    const pontos=certas-erradas;
+    document.getElementById('statCertas').textContent=certas;
+    document.getElementById('statErradas').textContent=erradas;
+    document.getElementById('statBranco').textContent=branco;
+    document.getElementById('statRestante').textContent=restante;
+    document.getElementById('statPontos').textContent=pontos;
+    document.getElementById('progressFill').style.width=((certas+erradas)/totalQuestions*100)+'%';
+}
+
+function showResults(){
+    let certas=0,erradas=0,branco=0;
+    topics.forEach(t=>{
+        t.questions.forEach(q=>{
+            if(!answers[q.n])branco++;
+            else if(answers[q.n]===q.ans)certas++;
+            else erradas++;
+        });
+    });
+    const pontos=certas-erradas;
+    const percent=Math.round((certas/totalQuestions)*100);
+    document.getElementById('finalScore').textContent=pontos+' pontos';
+    let msg='';
+    if(pontos>=140)msg='🏆 Excelente! Você domina a Geografia do Maranhão!';
+    else if(pontos>=100)msg='👍 Bom desempenho! Continue estudando.';
+    else if(pontos>=60)msg='⚠️ Desempenho médio. Revise os tópicos.';
+    else msg='📚 Precisa estudar mais. Releia cada tópico com atenção.';
+    document.getElementById('finalMsg').textContent=msg;
+    const table=document.getElementById('resultsTable');
+    table.innerHTML='<tr><th>Métrica</th><th>Quantidade</th></tr><tr><td>✓ Certos</td><td>'+certas+'</td></tr><tr><td>✗ Errados</td><td>'+erradas+'</td></tr><tr><td>○ Em Branco</td><td>'+branco+'</td></tr><tr><td>📊 Pontuação (C-E)</td><td>'+pontos+'</td></tr><tr><td>📈 Aproveitamento</td><td>'+percent+'%</td></tr>';
+    document.getElementById('results').classList.add('show');
+    document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+
+function resetQuiz(){
+    Object.keys(answers).forEach(k=>delete answers[k]);
+    renderQuiz();
+    updateStats();
+    document.getElementById('results').classList.remove('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+
+totalQuestions=0;
+renderQuiz();
+updateStats();
+</script>
+</body>
+</html>
